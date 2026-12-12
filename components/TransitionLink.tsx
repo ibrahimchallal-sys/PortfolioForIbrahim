@@ -24,6 +24,18 @@ const TransitionLink = ({
 
     const handleLinkClick = contextSafe(
         async (e: React.MouseEvent<HTMLAnchorElement>) => {
+            // Let the browser handle modified clicks (new tab/window) normally.
+            if (
+                e.button !== 0 ||
+                e.metaKey ||
+                e.ctrlKey ||
+                e.shiftKey ||
+                e.altKey ||
+                rest.target === '_blank'
+            ) {
+                return;
+            }
+
             e.preventDefault();
 
             gsap.set('.page-transition', { yPercent: 100 });
@@ -38,7 +50,23 @@ const TransitionLink = ({
 
             tl.then(() => {
                 if (back) {
-                    router.back();
+                    let cameFromThisSite = false;
+
+                    try {
+                        cameFromThisSite =
+                            !!document.referrer &&
+                            new URL(document.referrer).origin ===
+                                window.location.origin;
+                    } catch {
+                        cameFromThisSite = false;
+                    }
+
+                    // Direct visits have no in-app history to go back to.
+                    if (cameFromThisSite) {
+                        router.back();
+                    } else {
+                        router.push(href?.toString() || '/');
+                    }
                 } else if (href) {
                     router.push(href.toString());
                 } else if (onClick) {

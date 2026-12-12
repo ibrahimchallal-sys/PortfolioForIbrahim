@@ -1,7 +1,6 @@
 'use client';
 import SectionTitle from '@/components/SectionTitle';
 import { PROJECTS } from '@/lib/data';
-import { cn } from '@/lib/utils';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/all';
@@ -15,9 +14,12 @@ const ProjectList = () => {
     const containerRef = useRef<HTMLDivElement>(null);
     const projectListRef = useRef<HTMLDivElement>(null);
     const imageContainer = useRef<HTMLDivElement>(null);
-    const imageRef = useRef<HTMLImageElement>(null);
     const [selectedProject, setSelectedProject] = useState<string | null>(
         PROJECTS[0].slug,
+    );
+
+    const selectedProjectData = PROJECTS.find(
+        (project) => project.slug === selectedProject,
     );
 
     // update imageRef.current href based on the cursor hover position
@@ -106,32 +108,34 @@ const ProjectList = () => {
     return (
         <section className="pb-section" id="selected-projects">
             <div className="container">
-                <SectionTitle title="SELECTED PROJECTS" />
+                <SectionTitle title="Selected Projects" />
 
                 <div className="group/projects relative" ref={containerRef}>
                     {selectedProject !== null && (
                         <div
-                            className="max-md:hidden absolute right-0 top-0 z-[1] pointer-events-none w-[200px] xl:w-[350px] aspect-[3/4] overflow-hidden opacity-0"
+                            className="max-md:hidden absolute right-0 top-0 z-[1] pointer-events-none w-[200px] xl:w-[350px] aspect-[3/4] overflow-hidden opacity-0 bg-background-light"
                             ref={imageContainer}
                         >
-                            {PROJECTS.map((project) => (
+                            {selectedProjectData?.thumbnail ? (
                                 <Image
-                                    src={project.thumbnail}
-                                    alt="Project"
-                                    width="400"
-                                    height="500"
-                                    className={cn(
-                                        'absolute inset-0 transition-all duration-500 w-full h-full object-cover',
-                                        {
-                                            'opacity-0':
-                                                project.slug !==
-                                                selectedProject,
-                                        },
-                                    )}
-                                    ref={imageRef}
-                                    key={project.slug}
+                                    src={selectedProjectData.thumbnail}
+                                    alt={selectedProjectData.title}
+                                    fill
+                                    sizes="350px"
+                                    className="object-cover"
                                 />
-                            ))}
+                            ) : (
+                                selectedProjectData && (
+                                    <div className="absolute inset-0 bg-gradient-to-br from-primary/30 via-background-light to-secondary/20 p-6 flex flex-col justify-end">
+                                        <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-3">
+                                            {selectedProjectData.category}
+                                        </p>
+                                        <p className="font-anton text-3xl leading-none">
+                                            {selectedProjectData.title}
+                                        </p>
+                                    </div>
+                                )
+                            )}
                         </div>
                     )}
 

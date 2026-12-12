@@ -28,7 +28,7 @@ const SectionTitle = ({ icon, title, className, classNames }: Props) => {
                 <SectionFlower
                     width={25}
                     className={cn(
-                        'animate-spin duration-7000',
+                        'motion-safe:animate-[spin_7s_linear_infinite]',
                         classNames?.icon,
                     )}
                 />

@@ -15,12 +15,27 @@ export const generateMetadata = async ({
     const { slug } = await params;
     const project = PROJECTS.find((project) => project.slug === slug);
 
+    if (!project) return {};
+
+    const plainDescription = project.description
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    const description =
+        plainDescription.length > 160
+            ? `${plainDescription.slice(0, 157).trimEnd()}...`
+            : plainDescription;
+
     return {
-        title: `${project?.title} - ${project?.techStack
-            .slice(0, 3)
-            .join(', ')}`,
-        description: project?.description,
-    } as Metadata;
+        title: project.techStack.length
+            ? `${project.title} - ${project.techStack.slice(0, 3).join(', ')}`
+            : project.title,
+        description,
+        openGraph: {
+            title: project.title,
+            description,
+        },
+    } satisfies Metadata;
 };
 
 const Page = async ({ params }: { params: Promise<{ slug: string }> }) => {

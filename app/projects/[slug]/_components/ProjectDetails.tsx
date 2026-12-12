@@ -90,7 +90,7 @@ const ProjectDetails = ({ project }: Props) => {
                 <TransitionLink
                     back
                     href="/"
-                    className="mb-16 inline-flex gap-2 items-center group h-12"
+                    className="mb-16 mt-14 inline-flex gap-2 items-center group h-12"
                 >
                     <ArrowLeft className="group-hover:-translate-x-1 group-hover:text-primary transition-all duration-300" />
                     Back
@@ -133,28 +133,45 @@ const ProjectDetails = ({ project }: Props) => {
                         </div>
 
                         <div className="max-w-[635px] space-y-7 pb-20 mx-auto">
-                            <div className="fade-in-later">
-                                <p className="text-muted-foreground font-anton mb-3">
-                                    Year
-                                </p>
+                            {project.category && (
+                                <div className="fade-in-later">
+                                    <p className="text-muted-foreground font-anton mb-3">
+                                        Category
+                                    </p>
 
-                                <div className="text-lg">{project.year}</div>
-                            </div>
-                            <div className="fade-in-later">
-                                <p className="text-muted-foreground font-anton mb-3">
-                                    Tech & Technique
-                                </p>
-
-                                <div className="text-lg">
-                                    {project.techStack.join(', ')}
+                                    <div className="text-lg">
+                                        {project.category}
+                                    </div>
                                 </div>
-                            </div>
+                            )}
+                            {project.year && (
+                                <div className="fade-in-later">
+                                    <p className="text-muted-foreground font-anton mb-3">
+                                        Year
+                                    </p>
+
+                                    <div className="text-lg">
+                                        {project.year}
+                                    </div>
+                                </div>
+                            )}
+                            {project.techStack.length > 0 && (
+                                <div className="fade-in-later">
+                                    <p className="text-muted-foreground font-anton mb-3">
+                                        Tech &amp; Technique
+                                    </p>
+
+                                    <div className="text-lg">
+                                        {project.techStack.join(', ')}
+                                    </div>
+                                </div>
+                            )}
                             <div className="fade-in-later">
                                 <p className="text-muted-foreground font-anton mb-3">
                                     Description
                                 </p>
 
-                                <div className="text-lg prose-xl markdown-text">
+                                <div className="text-lg markdown-text">
                                     {parse(project.description)}
                                 </div>
                             </div>
@@ -175,31 +192,53 @@ const ProjectDetails = ({ project }: Props) => {
                     </div>
                 </div>
 
-                <div
-                    className="fade-in-later relative flex flex-col gap-2 max-w-[800px] mx-auto"
-                    id="images"
-                >
-                    {project.images.map((image) => (
-                        <div
-                            key={image}
-                            className="group relative w-full aspect-[750/400] bg-background-light"
-                            style={{
-                                backgroundImage: `url(${image})`,
-                                backgroundSize: 'cover',
-                                backgroundPosition: 'center 50%',
-                                backgroundRepeat: 'no-repeat',
-                            }}
-                        >
-                            <a
-                                href={image}
-                                target="_blank"
-                                className="absolute top-4 right-4 bg-background/70 text-foreground size-12 inline-flex justify-center items-center transition-all opacity-0 hover:bg-primary hover:text-primary-foreground group-hover:opacity-100"
+                {project.images && project.images.length > 0 ? (
+                    <div
+                        className="fade-in-later relative flex flex-col gap-2 max-w-[800px] mx-auto"
+                        id="images"
+                    >
+                        {project.images.map((image, index) => (
+                            <div
+                                key={image}
+                                className="group relative w-full aspect-[750/400] bg-background-light"
+                                style={{
+                                    backgroundImage: `url(${image})`,
+                                    backgroundSize: 'cover',
+                                    backgroundPosition: 'center 50%',
+                                    backgroundRepeat: 'no-repeat',
+                                }}
                             >
-                                <ExternalLink />
-                            </a>
-                        </div>
-                    ))}
-                </div>
+                                <a
+                                    href={image}
+                                    target="_blank"
+                                    rel="noreferrer noopener"
+                                    aria-label={`Open ${project.title} image ${
+                                        index + 1
+                                    } in a new tab`}
+                                    className="absolute top-4 right-4 bg-background/70 text-foreground size-12 inline-flex justify-center items-center transition-all opacity-0 hover:bg-primary hover:text-primary-foreground group-hover:opacity-100"
+                                >
+                                    <ExternalLink />
+                                </a>
+                            </div>
+                        ))}
+                    </div>
+                ) : (
+                    <div className="fade-in-later relative max-w-[800px] mx-auto w-full aspect-[750/400] overflow-hidden bg-gradient-to-br from-primary/25 via-background-light to-secondary/20 flex flex-col justify-end p-8 md:p-12">
+                        {project.category && (
+                            <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-4">
+                                {project.category}
+                            </p>
+                        )}
+                        <p className="font-anton text-4xl md:text-6xl leading-none max-w-[500px]">
+                            {project.title}
+                        </p>
+                        {project.techStack.length > 0 && (
+                            <p className="mt-4 text-muted-foreground">
+                                {project.techStack.join(' · ')}
+                            </p>
+                        )}
+                    </div>
+                )}
             </div>
         </section>
     );

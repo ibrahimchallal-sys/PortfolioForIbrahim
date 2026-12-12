@@ -55,9 +55,8 @@ const AboutMe = () => {
         <section className="pb-section" id="about-me">
             <div className="container" ref={container}>
                 <h2 className="text-4xl md:text-6xl font-thin mb-20 slide-up-and-fade">
-                    I believe in a user centered design approach, ensuring that
-                    every project I work on is tailored to meet the specific
-                    needs of its users.
+                    I care about building software that is useful, well
+                    crafted, and grounded in real-world problems.
                 </h2>
 
                 <p className="pb-3 border-b text-muted-foreground slide-up-and-fade">
@@ -67,24 +66,35 @@ const AboutMe = () => {
                 <div className="grid md:grid-cols-12 mt-9">
                     <div className="md:col-span-5">
                         <p className="text-5xl slide-up-and-fade">
-                            Hi, I&apos;m Tajmirul.
+                            Hi, I&apos;m Ibrahim.
                         </p>
                     </div>
                     <div className="md:col-span-7">
-                        <div className="text-lg text-muted-foreground max-w-[450px]">
+                        <div className="text-lg text-muted-foreground max-w-[480px]">
                             <p className="slide-up-and-fade">
-                                I&apos;m a frontend-focused full-stack developer
-                                dedicated to turning ideas into creative
-                                solutions. I specialize in creating seamless
-                                and intuitive user experiences.
+                                I&apos;m Ibrahim Challal, a full stack developer
+                                and third-year engineering student at EMSI,
+                                specializing in Infrastructure, Information and
+                                Networks (IIR). I work across the stack — React
+                                and Tailwind on the front end, Laravel, Symfony,
+                                Python and Node.js on the back end — and I enjoy
+                                turning ideas into fast, intuitive products.
                             </p>
                             <p className="mt-3 slide-up-and-fade">
-                                My approach focuses on creating scalable,
-                                high-performing solutions tailored to both user
-                                needs and business objectives. By prioritizing
-                                performance, accessibility, and responsiveness,
-                                I strive to deliver experiences that not only
-                                engage users but also drive tangible results.
+                                I&apos;m especially drawn to Artificial
+                                Intelligence and Machine Learning. My experience
+                                includes full-stack web development, database
+                                management and AI projects in professional
+                                environments, where I analyzed real-world data
+                                and contributed to predictive models.
+                            </p>
+                            <p className="mt-3 slide-up-and-fade">
+                                I&apos;m curious, rigorous and adaptable. I like
+                                learning new technologies, taking on challenging
+                                projects and working with people who care about
+                                doing things properly. My goal is to keep
+                                growing as an engineer and to build technology
+                                that creates real value for its users.
                             </p>
                         </div>
                     </div>

@@ -42,13 +42,13 @@ const Project = ({ index, project, selectedProject, onMouseEnter }: Props) => {
         onMouseEnter(project.slug);
 
         const arrowLine = externalLinkSVGRef.current?.querySelector(
-            '#arrow-line',
+            '.arrow-line',
         ) as SVGPathElement;
         const arrowCurb = externalLinkSVGRef.current?.querySelector(
-            '#arrow-curb',
+            '.arrow-curb',
         ) as SVGPathElement;
         const box = externalLinkSVGRef.current?.querySelector(
-            '#box',
+            '.box',
         ) as SVGPathElement;
 
         gsap.set(box, {
@@ -100,6 +100,12 @@ const Project = ({ index, project, selectedProject, onMouseEnter }: Props) => {
         context.kill();
     });
 
+    const meta = project.techStack.length
+        ? project.techStack.slice(0, 3)
+        : project.category
+          ? [project.category]
+          : [];
+
     return (
         <TransitionLink
             href={`/projects/${project.slug}`}
@@ -107,10 +113,10 @@ const Project = ({ index, project, selectedProject, onMouseEnter }: Props) => {
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
         >
-            {selectedProject === null && (
+            {selectedProject === null && project.thumbnail && (
                 <Image
                     src={project.thumbnail}
-                    alt="Project"
+                    alt={project.title}
                     width="300"
                     height="200"
                     className={cn(
@@ -141,28 +147,32 @@ const Project = ({ index, project, selectedProject, onMouseEnter }: Props) => {
                                 ref={externalLinkSVGRef}
                             >
                                 <path
-                                    id="box"
+                                    className="box"
                                     d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
                                 ></path>
-                                <path id="arrow-line" d="M10 14 21 3"></path>
-                                <path id="arrow-curb" d="M15 3h6v6"></path>
+                                <path
+                                    className="arrow-line"
+                                    d="M10 14 21 3"
+                                ></path>
+                                <path
+                                    className="arrow-curb"
+                                    d="M15 3h6v6"
+                                ></path>
                             </svg>
                         </span>
                     </h4>
                     <div className="mt-2 flex flex-wrap gap-3 text-muted-foreground text-xs">
-                        {project.techStack
-                            .slice(0, 3)
-                            .map((tech, idx, stackArr) => (
-                                <div
-                                    className="gap-3 flex items-center"
-                                    key={tech}
-                                >
-                                    <span className="">{tech}</span>
-                                    {idx !== stackArr.length - 1 && (
-                                        <span className="inline-block size-2 rounded-full bg-background-light"></span>
-                                    )}
-                                </div>
-                            ))}
+                        {meta.map((tech, idx, stackArr) => (
+                            <div
+                                className="gap-3 flex items-center"
+                                key={tech}
+                            >
+                                <span className="">{tech}</span>
+                                {idx !== stackArr.length - 1 && (
+                                    <span className="inline-block size-2 rounded-full bg-background-light"></span>
+                                )}
+                            </div>
+                        ))}
                     </div>
                 </div>
             </div>

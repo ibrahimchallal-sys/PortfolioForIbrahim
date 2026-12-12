@@ -1,372 +1,256 @@
 import { IProject } from '@/types';
 
+const vercelUrl =
+    process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL;
+
+export const SITE_URL =
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (vercelUrl ? `https://${vercelUrl}` : 'http://localhost:3000');
+
 export const GENERAL_INFO = {
-    email: 'tasmirolislam@gmail.com',
+    name: 'Ibrahim Challal',
+    title: 'Full Stack Developer | Engineering Student (IIR)',
+    location: 'Mediouna, Casablanca, Morocco',
+    email: 'i.challal970@gmail.com',
+    phone: '+212 600001716',
+    phoneHref: '+212600001716',
 
-    emailSubject: "Let's collaborate on a project",
-    emailBody: 'Hi Tajmirul, I am reaching out to you because...',
-
-    oldPortfolio: 'https://www.legacy.me.toinfinite.dev',
-    upworkProfile: 'https://www.upwork.com/freelancers/tajmirul',
+    emailSubject: "Let's work together",
+    emailBody:
+        'Hi Ibrahim, I came across your portfolio and would like to talk about...',
 };
 
 export const SOCIAL_LINKS = [
-    { name: 'github', url: 'https://github.com/Tajmirul' },
-    { name: 'linkedin', url: 'https://www.linkedin.com/in/tajmirul' },
-    { name: 'facebook', url: 'https://www.facebook.com/tajmirul.2000' },
-    { name: 'Old Version', url: GENERAL_INFO.oldPortfolio },
+    { name: 'github', url: 'https://github.com/ibrahimchallal-sys' },
+    {
+        name: 'linkedin',
+        url: 'https://www.linkedin.com/in/ibrahim-challal-fullstack-digital',
+    },
+    { name: 'instagram', url: 'https://www.instagram.com/heey_ibrahim/' },
 ];
 
-export const MY_STACK = {
-    frontend: [
-        {
-            name: 'JavaScript',
-            icon: '/logo/js.png',
-        },
-        {
-            name: 'TypeScript',
-            icon: '/logo/ts.png',
-        },
-        {
-            name: 'React',
-            icon: '/logo/react.png',
-        },
-        {
-            name: 'Next.js',
-            icon: '/logo/next.png',
-        },
-        {
-            name: 'Redux',
-            icon: '/logo/redux.png',
-        },
-        {
-            name: 'Tailwind CSS',
-            icon: '/logo/tailwind.png',
-        },
-        {
-            name: 'GSAP',
-            icon: '/logo/gsap.png',
-        },
-        {
-            name: 'Framer Motion',
-            icon: '/logo/framer-motion.png',
-        },
-        {
-            name: 'Sass',
-            icon: '/logo/sass.png',
-        },
-        {
-            name: 'Bootstrap',
-            icon: '/logo/bootstrap.svg',
-        },
-    ],
-    backend: [
-        {
-            name: 'Node.js',
-            icon: '/logo/node.png',
-        },
-        {
-            name: 'NestJS',
-            icon: '/logo/nest.svg',
-        },
-        {
-            name: 'Express.js',
-            icon: '/logo/express.png',
-        },
-    ],
-    database: [
-        {
-            name: 'MySQL',
-            icon: '/logo/mysql.svg',
-        },
-        {
-            name: 'PostgreSQL',
-            icon: '/logo/postgreSQL.png',
-        },
-        {
-            name: 'MongoDB',
-            icon: '/logo/mongodb.svg',
-        },
-        {
-            name: 'Prisma',
-            icon: '/logo/prisma.png',
-        },
-    ],
-    tools: [
-        {
-            name: 'Git',
-            icon: '/logo/git.png',
-        },
-        {
-            name: 'Docker',
-            icon: '/logo/docker.svg',
-        },
-        {
-            name: 'AWS',
-            icon: '/logo/aws.png',
-        },
-    ],
-};
+export type StackFallbackIcon = 'brain' | 'chart' | 'sheet';
+
+export interface StackItem {
+    name: string;
+    icon?: string;
+    fallbackIcon?: StackFallbackIcon;
+}
+
+export interface StackCategory {
+    title: string;
+    items: StackItem[];
+}
+
+export const MY_STACK: StackCategory[] = [
+    {
+        title: 'Frontend',
+        items: [
+            { name: 'React', icon: '/logo/react.png' },
+            { name: 'HTML5', icon: '/logo/html5.svg' },
+            { name: 'CSS3', icon: '/logo/css3.svg' },
+            { name: 'Tailwind CSS', icon: '/logo/tailwind.png' },
+            { name: 'Bootstrap', icon: '/logo/bootstrap.svg' },
+        ],
+    },
+    {
+        title: 'Backend',
+        items: [
+            { name: 'PHP', icon: '/logo/php.svg' },
+            { name: 'Laravel', icon: '/logo/laravel.svg' },
+            { name: 'Symfony', icon: '/logo/symfony.svg' },
+            { name: 'Python', icon: '/logo/python.svg' },
+            { name: 'Node.js', icon: '/logo/node.png' },
+        ],
+    },
+    {
+        title: 'Databases',
+        items: [
+            { name: 'MySQL', icon: '/logo/mysql.svg' },
+            { name: 'MongoDB', icon: '/logo/mongodb.svg' },
+            { name: 'PostgreSQL', icon: '/logo/postgreSQL.png' },
+        ],
+    },
+    {
+        title: 'AI & Machine Learning',
+        items: [
+            { name: 'PyTorch', icon: '/logo/pytorch.svg' },
+            { name: 'YOLO', icon: '/logo/ultralytics.svg' },
+            { name: 'Machine Learning', fallbackIcon: 'brain' },
+            { name: 'Data Analysis', fallbackIcon: 'chart' },
+        ],
+    },
+    {
+        title: 'Tools',
+        items: [
+            { name: 'Git', icon: '/logo/git.png' },
+            { name: 'GitHub', icon: '/logo/github.png' },
+            { name: 'Docker', icon: '/logo/docker.svg' },
+            { name: 'Microsoft Office', fallbackIcon: 'sheet' },
+        ],
+    },
+];
 
 export const PROJECTS: IProject[] = [
     {
-        title: 'Electro EV',
-        slug: 'electro-ev',
-        liveUrl: 'https://electroev.co.uk/',
-        year: 2025,
+        title: 'EduTech',
+        slug: 'edutech',
+        category: 'Educational Platform',
+        liveUrl: 'https://edu-tech-ma.vercel.app/',
         description: `
-      A complete agency portfolio platform built for Electro EV to showcase their services, blog content, and product offerings. <br/> <br/>
-      
-      Key Features:<br/>
-      <ul>
-        <li>🛠️ Service Display System: Interactive service showcase with synchronized sliders</li>
-        <li>✍️ Blog Management: SEO-friendly blog with categorization and search</li>
-        <li>🛒 Product Catalog: Organized product display with filtering capabilities</li>
-        <li>📱 Fully Responsive: Optimized for all device sizes</li>
-        <li>⚡ Fast Performance: Optimized Next.js frontend with ISR (Incremental Static Regeneration)</li>
-      </ul><br/>
-      
-      Technical Highlights:
-      <ul>
-        <li>Implemented complex slider synchronization logic using Swiper.js</li>
-        <li>Customized Payload CMS admin panel for intuitive content management</li>
-        <li>Developed reusable UI components with shadcn for design consistency</li>
-        <li>Configured efficient data fetching strategies in Next.js</li>
-      </ul>
-      `,
-        role: `
-      Full-Stack Developer <br/>
-      Owned the entire development lifecycle:
-      <ul>
-        <li>✅ Backend: Configured Payload CMS with custom collections for services, blogs, and products</li>
-        <li>🎨 Frontend: Built all UI components using Tailwind CSS and shadcn</li>
-        <li>🔄 State Management: Implemented client-side data fetching and caching</li>
-        <li>🖥️ CMS Customization: Created admin interfaces for content editors</li>
-        <li>🚀 Deployment: Set up CI/CD pipeline for Vercel hosting</li>
-        <li>🧩 Third-Party Integration: Added Swiper.js for interactive sliders</li>
-      </ul>
-      `,
-        techStack: [
-            'Next.js',
-            'Payload CMS',
-            'Tailwind CSS',
-            'shadcn',
-            'Swiper.js',
-            'React Hook Form',
-            'Vercel',
-        ],
-        thumbnail: '/projects/thumbnail/mti-electronics.webp',
-        longThumbnail: '/projects/long/mti-electronics.webp',
-        images: [
-            '/projects/images/mti-electronics-1.webp',
-            '/projects/images/mti-electronics-2.webp',
-        ],
+            <p>EduTech is an educational platform built to help learners find structured resources, practise what they learn and keep improving their skills.</p>
+            <p>The platform brings lessons, practical exercises, video tutorials and expert guidance together in one place, with an administration dashboard for managing and publishing content.</p>
+
+            <h3>What the platform offers</h3>
+            <ul>
+                <li>Structured educational lessons</li>
+                <li>Downloadable practical exercises</li>
+                <li>Video tutorials</li>
+                <li>Expert advice and educational guidance</li>
+                <li>Comments and feedback</li>
+                <li>Category-based resource navigation</li>
+                <li>An administration dashboard to manage and publish content</li>
+            </ul>
+        `,
+        techStack: [],
+        thumbnail: '/projects/thumbnail/edutech.png',
+        longThumbnail: '/projects/long/edutech.png',
+        images: ['/projects/images/edutech.png'],
     },
     {
-    title: 'Basha Bazar',
-    year: 2026,
-    description: `<p>Most to-lets in Bangladesh are a paper sign on a gate, never a listing. You find them by walking. Basha Bazar records that walk, pins every to-let you pass, and turns those pins into a map the city builds together.</p>
+        title: 'CSSBattle Platform',
+        slug: 'cssbattle',
+        category: 'Web Development / Competitive Platform',
+        liveUrl: 'https://cssbattle-isfo.vercel.app/',
+        description: `
+            <p>An interactive platform developed collaboratively for an OFPPT training center, designed to manage a CSS Battle championship.</p>
 
-<p>Solo build. App, backend, landing site, release pipeline.</p>
+            <h3>Main features</h3>
+            <ul>
+                <li>Player management</li>
+                <li>User authentication</li>
+                <li>Dynamic leaderboard</li>
+                <li>Automatic score synchronization</li>
+                <li>Player profiles and statistics</li>
+                <li>Ranking and competition management</li>
+                <li>Secure administration dashboard</li>
+            </ul>
 
-<h3>Features</h3>
-<ul>
-  <li>Records your walking trail in the background, screen off.</li>
-  <li>Pin a to-let with photos, rent, rooms, washrooms, floor, contact and notes.</li>
-  <li>AI reads the phone number off a photo of the sign.</li>
-  <li>Tap the number to call the landlord.</li>
-  <li>One place, many contributors. Everyone adds their own block.</li>
-  <li>Browse nearby to-lets in a photo grid, filtered by rent and rooms.</li>
-  <li>Works offline. Pins sync when the network returns.</li>
-  <li>Report bad listings. Two reports hide a place.</li>
-</ul>
-
-<h3>Technical</h3>
-<ul>
-  <li>React Native and Expo 57, dev build, TypeScript.</li>
-  <li>Background GPS via expo-location and an Android foreground service.</li>
-  <li>Supabase with Postgres, PostGIS viewport queries and row level security.</li>
-  <li>Google sign-in behind a login wall, native ID token into a Supabase session.</li>
-  <li>Gemini vision in an Edge Function, so no API key ships in the binary.</li>
-  <li>Offline outbox in SQLite with idempotent upserts, so retries never duplicate.</li>
-  <li>PostHog analytics and session replay, masked so no rent, contact or location leaks.</li>
-  <li>Tag-driven CI builds a signed AAB straight to the Play internal track.</li>
-  <li>Landing site in Next.js 16 and Tailwind v4, Bangla-first with English at /en.</li>
-</ul>`,
-        role: 'Solo developer — product, design, mobile app, backend, landing site, release pipeline and growth',
-        techStack: [
-            'React Native',
-            'Expo 57',
-            'TypeScript',
-            'react-native-maps',
-            'expo-location',
-            'Supabase',
-            'PostgreSQL',
-            'PostGIS',
-            'Row Level Security',
-            'Supabase Edge Functions',
-            'Gemini Vision',
-            'Google Sign-In',
-            'SQLite',
-            'Next.js 16',
-            'Tailwind CSS v4',
-            'PostHog',
-            'GitHub Actions',
-        ],
-        thumbnail: '/projects/thumbnail/basha-bazar.webp',
-        longThumbnail: '/projects/long/basha-bazar-lt.webp',
-        images: [
-            '/projects/images/basha-bazar-1.webp',
-            '/projects/images/basha-bazar-2.webp',
-            '/projects/images/basha-bazar-3.webp',
-            '/projects/images/basha-bazar-4.webp',
-            '/projects/images/basha-bazar-5.webp',
-            '/projects/images/basha-bazar-6.webp',
-        ],
-        slug: 'basha-bazar',
-        liveUrl: 'https://www.bashabazar.com/',
-    },
-    {
-        title: 'Bango Shop',
-        slug: 'bango-shop',
+            <p>The platform uses CSSBattle data to track player performance and update rankings automatically. It was built as a team effort — I contributed to the design and development of the platform.</p>
+        `,
+        role: 'Collaborative project developed with a team for an OFPPT training center.',
         techStack: [
             'React',
-            'Redux',
-            'React i18n',
+            'TypeScript',
             'Tailwind CSS',
-            'Framer Motion',
-            'debouncing',
-            'Api Integration',
+            'Supabase',
+            'React Query',
+            'Python',
+            'Playwright',
+            'asyncio',
+            'HTTPX',
         ],
-        thumbnail: '/projects/thumbnail/epikcart.jpg',
-        longThumbnail: '/projects/long/epikcart.jpg',
-        images: [
-            '/projects/images/epikcart-1.png',
-            '/projects/images/epikcart-2.png',
-            '/projects/images/epikcart-3.png',
-            '/projects/images/epikcart-4.png',
-            '/projects/images/epikcart-5.png',
-        ],
-        liveUrl: 'https://bangoshop.com/',
-        year: 2023,
-        description: `Bango Shop is a feature-rich, scalable e-commerce platform tailored for large businesses. It features dynamic product filtering, multi-language support with RTL, advanced inventory management, order tracking, and refund systems, offering a comprehensive solution for multi-vendor operations.`,
-        role: `As the frontend developer in a team of five, I: <br/>
-        - Built the frontend from scratch using React, Redux, RTK Query, and Tailwind CSS.<br/>
-        - Developed dynamic filtering logic for the product search page with admin-configurable parameters.<br/>
-        - Integrated multi-language support with React i18n, including RTL handling.<br/>
-        - Delivered a responsive, user-friendly interface in collaboration with the UI/UX designer.`,
+        thumbnail: '/projects/thumbnail/cssbattle.png',
+        longThumbnail: '/projects/long/cssbattle.png',
+        images: ['/projects/images/cssbattle.png'],
     },
     {
-        title: 'Resume Roaster',
-        slug: 'resume-roaster',
-        techStack: [
-            'GPT-4',
-            'Next.js',
-            'Postgressql',
-            'Prisma',
-            'Tailwind CSS',
-        ],
-        thumbnail: '/projects/thumbnail/resume-roaster.jpg',
-        longThumbnail: '/projects/long/resume-roaster.jpg',
-        images: [
-            '/projects/images/resume-roaster-1.png',
-            '/projects/images/resume-roaster-2.png',
-            '/projects/images/resume-roaster-3.png',
-        ],
-        liveUrl: 'https://resume-roaster.vercel.app/',
-        year: 2023,
-        description:
-            'Resume Roaster is a web application designed to provide tailored resume feedback and professional writing services. Built with Next.js, PostgreSQL, Prisma, and Tailwind CSS, it integrates GPT-4 for AI-powered recommendations. The platform also includes peer-to-peer reviews with a points-based system, fostering a collaborative and engaging experience. Targeting freshers, experienced professionals, and programmers, it helps optimize resumes for job-specific success.',
-        role: `As the sole developer and business owner, I:<br/>
-        - Designed and developed the platform end-to-end using Next.js, PostgreSQL, Prisma, and Tailwind CSS.<br/>
-        - Integrated GPT-4 for AI-driven feedback and insights.<br/>
-        - Implemented complex SQL queries, including one to identify the top two resumes based on user points.`,
+        title: 'Machine Learning at Marsa Maroc',
+        slug: 'marsa-maroc-ml',
+        category: 'Artificial Intelligence / Machine Learning',
+        year: 2026,
+        description: `
+            <p>A Machine Learning project developed during my internship at Marsa Maroc, involving data analysis, predictive modeling and Artificial Intelligence.</p>
+            <p>The project allowed me to explore practical applications of Machine Learning, work with real-world data, and contribute to model development and result interpretation.</p>
+        `,
+        role: 'Machine Learning / AI Intern at Marsa Maroc.',
+        techStack: ['Python', 'PyTorch', 'YOLO'],
+        images: [],
     },
     {
-        title: 'Real Estate',
-        slug: 'property-pro',
-        techStack: [
-            'React.js',
-            'Redux',
-            'Tailwind CSS',
-            'React i18n',
-            'Framer Motion',
-        ],
-        thumbnail: '/projects/thumbnail/property-pro.jpg',
-        longThumbnail: '/projects/long/property-pro.jpg',
-        images: [
-            '/projects/images/property-pro-1.png',
-            '/projects/images/property-pro-2.png',
-            '/projects/images/property-pro-3.png',
-        ],
-        liveUrl: 'https://demo.propertypro.siphertech.com/',
-        year: 2023,
-        description:
-            'PropertyPro is a real estate management platform offering users a seamless experience to explore, manage, and view property listings. The application emphasizes accessibility and responsive design, ensuring a smooth interface across devices.',
-        role: `As the frontend developer, I:<br/>
-        - Built the frontend using React, Redux, RTK Query, Framer Motion, and Tailwind CSS.<br/>
-        - Integrated dynamic state management for efficient handling of property data.<br/>
-        - Implemented multi-language support with React i18n to cater to diverse audiences.<br/>
-        - Enhanced user interaction with animations and transitions using Framer Motion.`,
-    },
-    {
-        title: 'Consulting Finance',
-        slug: 'crenotive',
-        techStack: ['HTML', 'CSS & SCSS', 'Javascript', 'Bootstrap'],
-        thumbnail: '/projects/thumbnail/consulting-finance.jpg',
-        longThumbnail: '/projects/long/consulting-finance.jpg',
-        images: [
-            '/projects/images/consulting-finance-1.png',
-            '/projects/images/consulting-finance-2.png',
-            '/projects/images/consulting-finance-3.png',
-        ],
-        sourceCode: 'https://github.com/Tajmirul/crenotive',
-        liveUrl: 'https://crenotive.netlify.app/',
-        year: 2023,
-        description:
-            'I developed Crenotive, a portfolio website using Html, SASS, and jQuery to showcase services and expertise. The design focuses on responsive user experience and effective presentation of professional achievements.',
-        role: ``,
-    },
-    {
-        title: 'devLinks',
-        slug: 'devLinks',
-        techStack: ['Next.js', 'Formik', 'Drag & Drop', 'Tailwind CSS'],
-        thumbnail: '/projects/thumbnail/devLinks.jpg',
-        longThumbnail: '/projects/long/devLinks.jpg',
-        images: [
-            '/projects/images/devLinks-1.png',
-            '/projects/images/devLinks-2.png',
-            '/projects/images/devLinks-3.png',
-        ],
-        sourceCode: 'https://github.com/Tajmirul/devsLink',
-        liveUrl: 'https://devlinks-demo.vercel.app/auth/signin',
-        year: 2023,
-        description: `One of the most challenging projects in Frontend Mentor.<br/><br/>
-
-            I developed a LinkSharing App as part of the Frontend Mentor challenge, utilizing React, Redux, and Tailwind CSS to create a responsive and feature-rich platform. The app allows users to share, save, and explore links, with a focus on intuitive design and smooth navigation. Advanced state management ensures efficient data handling for user interactions.`,
-        role: ``,
+        title: 'Chess.ma',
+        slug: 'chess-ma',
+        category: 'Web Development',
+        liveUrl: 'https://chess-isfo.vercel.app/',
+        description: `
+            <p>Chess.ma is an online chess platform designed to connect players of all levels — whether casual beginners or experienced competitors — with flexible options for playing and improving their game.</p>
+        `,
+        techStack: [],
+        thumbnail: '/projects/thumbnail/chess.png',
+        longThumbnail: '/projects/long/chess.png',
+        images: ['/projects/images/chess.png'],
     },
 ];
 
 export const MY_EXPERIENCE = [
     {
-        title: 'Software Engineer (Frontend)',
-        company: 'Strativ AB',
-        duration: 'Dec 2024 - Present',
+        company: 'Marsa Maroc',
+        title: 'Machine Learning / AI Intern',
+        duration: 'March 1, 2026 – April 1, 2026',
+        description:
+            'During my one-month internship at Marsa Maroc, I participated in a real-world project involving Artificial Intelligence, data analysis and Machine Learning. This experience strengthened my technical knowledge and introduced me to applying Artificial Intelligence to real professional challenges.',
+        highlights: [
+            'Analyzed real-world datasets.',
+            'Contributed to the development of predictive Machine Learning models.',
+            'Worked with Python and PyTorch.',
+            'Explored YOLO and AI-based approaches.',
+            'Interpreted model results and understood their practical applications.',
+        ],
+        tech: ['Python', 'PyTorch', 'YOLO'],
+    },
+];
+
+export const EDUCATION = [
+    {
+        institution: "EMSI — École Marocaine des Sciences de l'Ingénieur",
+        degree: 'Engineering Studies — IIR (Infrastructure, Information and Networks)',
+        period: 'Oct 2026 – Present',
+        location: 'Casablanca, Morocco',
+        note: 'Third-year engineering student',
     },
     {
-        title: 'Frontend Developer',
-        company: 'Epikcoders',
-        duration: 'Oct 2023 - Nov 2024',
+        institution: "Institut Spécialisé de Formation de l'Offshoring",
+        degree: 'Specialized Technician in Digital Development — Web Full Stack',
+        period: '2024 – 2026',
+        location: 'Casablanca, Morocco',
     },
     {
-        title: 'Frontend Engineer',
-        company: 'Anchorblock Technology',
-        duration: 'Oct 2022 - Sep 2023',
+        institution: 'Baccalaureate',
+        degree: 'Physical Sciences — French Option',
+        period: '2023 – 2024',
+    },
+];
+
+export const CERTIFICATIONS = [
+    {
+        title: 'Develop a RAG-based Solution with Your Own Data Using Microsoft Foundry',
+        issuer: 'Microsoft',
     },
     {
-        title: 'Frontend Developer (Part-time)',
-        company: 'Branex IT',
-        duration: 'Jan 2022 - Oct 2022',
+        title: "From Relational Model (SQL) to MongoDB's Document Model",
+        issuer: 'MongoDB',
     },
+    {
+        title: 'Introduction to Modern AI',
+        issuer: 'Cisco Networking Academy',
+    },
+    {
+        title: 'JavaScript Essentials 1',
+        issuer: 'Cisco',
+    },
+];
+
+export const ACTIVITIES = [
+    {
+        title: 'Ambassador — Offshoring',
+        description:
+            'I contributed to representing the organization at various events and promoting its initiatives to students and young talents. This experience helped me develop communication, teamwork, leadership and collaboration skills while interacting with people from different backgrounds.',
+        skills: ['Communication', 'Teamwork', 'Leadership', 'Collaboration'],
+    },
+];
+
+export const LANGUAGES = [
+    { name: 'Arabic', level: 'Native', dots: 3 },
+    { name: 'French', level: 'B2 · Upper intermediate', dots: 2 },
+    { name: 'English', level: 'B2 · Upper intermediate', dots: 2 },
 ];

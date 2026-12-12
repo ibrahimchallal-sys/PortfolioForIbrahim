@@ -11,8 +11,7 @@ import Navbar from '@/components/Navbar';
 import CustomCursor from '@/components/CustomCursor';
 import Preloader from '../components/Preloader';
 import StickyEmail from './_components/StickyEmail';
-import { GoogleAnalytics } from '@next/third-parties/google';
-import Script from 'next/script';
+import { SITE_URL } from '@/lib/data';
 
 const antonFont = Anton({
     weight: '400',
@@ -29,8 +28,41 @@ const robotoFlex = Roboto_Flex({
 });
 
 export const metadata: Metadata = {
-    title: 'Portfolio - Tajmirul Islam',
-    description: 'Personal portfolio of Tajmirul Islam',
+    metadataBase: new URL(SITE_URL),
+    title: {
+        default: 'Ibrahim Challal — Full Stack Developer',
+        template: '%s | Ibrahim Challal',
+    },
+    description:
+        'Portfolio of Ibrahim Challal, a full stack developer and engineering student (IIR) building web experiences with a focus on AI and Machine Learning.',
+    keywords: [
+        'Ibrahim Challal',
+        'Full Stack Developer',
+        'Web Developer',
+        'Machine Learning',
+        'React',
+        'Laravel',
+        'Python',
+        'Casablanca',
+        'Morocco',
+    ],
+    authors: [{ name: 'Ibrahim Challal' }],
+    creator: 'Ibrahim Challal',
+    openGraph: {
+        type: 'website',
+        locale: 'en_US',
+        url: SITE_URL,
+        siteName: 'Ibrahim Challal',
+        title: 'Ibrahim Challal — Full Stack Developer',
+        description:
+            'Full Stack Developer and engineering student (IIR) building innovative digital experiences through web development, Artificial Intelligence and Machine Learning.',
+    },
+    twitter: {
+        card: 'summary',
+        title: 'Ibrahim Challal — Full Stack Developer',
+        description:
+            'Full Stack Developer and engineering student (IIR) building innovative digital experiences through web development, Artificial Intelligence and Machine Learning.',
+    },
 };
 
 export default function RootLayout({
@@ -40,17 +72,6 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="en">
-            <GoogleAnalytics gaId="G-MHLY1LNGY5" />
-            <Script id="hotjar" strategy="afterInteractive">
-                {`(function(h,o,t,j,a,r){
-                h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
-                h._hjSettings={hjid:6380611,hjsv:6};
-                a=o.getElementsByTagName('head')[0];
-                r=o.createElement('script');r.async=1;
-                r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
-                a.appendChild(r);
-            })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');`}
-            </Script>
             <body
                 className={`${antonFont.variable} ${robotoFlex.variable} antialiased`}
             >
